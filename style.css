@@ -1,0 +1,308 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(
+        135deg,
+        #020617 0%,
+        #0f172a 30%,
+        #1e293b 70%,
+        #0f172a 100%
+    );
+    position:relative;
+}
+
+/* Animated Background */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#3b82f655;
+    border-radius:50%;
+    top:-180px;
+    left:-150px;
+    filter:blur(120px);
+    animation:move1 10s ease-in-out infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#8b5cf655;
+    border-radius:50%;
+    bottom:-150px;
+    right:-150px;
+    filter:blur(120px);
+    animation:move2 12s ease-in-out infinite alternate;
+}
+
+@keyframes move1{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(100px,80px);
+    }
+}
+
+@keyframes move2{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-100px,-80px);
+    }
+}
+
+.container{
+
+    position:relative;
+    z-index:10;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    background:rgba(17,24,39,.75);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.6),
+    0 0 40px rgba(59,130,246,.15);
+
+    text-align:center;
+}
+
+h1{
+
+    color:white;
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+}
+
+.status{
+
+    color:#cbd5e1;
+
+    font-size:22px;
+
+    margin-bottom:25px;
+
+    font-weight:600;
+}
+
+.board{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,120px);
+
+    grid-template-rows:repeat(3,120px);
+
+    gap:15px;
+
+    padding:18px;
+
+    background:#0f172a;
+
+    border-radius:20px;
+}
+
+.cell{
+
+    background:#1e293b;
+
+    border:2px solid #334155;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:60px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    color:white;
+
+    user-select:none;
+}
+
+.cell:hover{
+
+    transform:translateY(-6px) scale(1.05);
+
+    background:#334155;
+
+    box-shadow:
+    0 10px 25px rgba(59,130,246,.35);
+}
+
+.cell.x{
+
+    color:#38bdf8;
+
+    text-shadow:
+    0 0 10px #38bdf8,
+    0 0 25px #38bdf8;
+
+    animation:pop .3s;
+}
+
+.cell.o{
+
+    color:#facc15;
+
+    text-shadow:
+    0 0 10px #facc15,
+    0 0 25px #facc15;
+
+    animation:pop .3s;
+}
+
+@keyframes pop{
+
+    0%{
+
+        transform:scale(.3) rotate(-180deg);
+
+        opacity:0;
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+    }
+}
+
+.win{
+
+    animation:winGlow .8s infinite alternate;
+}
+
+@keyframes winGlow{
+
+    from{
+
+        background:#16a34a;
+
+        transform:scale(1);
+    }
+
+    to{
+
+        background:#22c55e;
+
+        transform:scale(1.08);
+
+        box-shadow:
+        0 0 20px #22c55e,
+        0 0 40px #22c55e;
+    }
+}
+
+button{
+
+    margin-top:25px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        90deg,
+        #3b82f6,
+        #8b5cf6
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    letter-spacing:.5px;
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 10px 30px rgba(59,130,246,.45);
+}
+
+button:active{
+
+    transform:scale(.96);
+}
+
+@media(max-width:600px){
+
+    .container{
+        padding:25px;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    .status{
+        font-size:18px;
+    }
+
+    .board{
+
+        grid-template-columns:repeat(3,90px);
+
+        grid-template-rows:repeat(3,90px);
+
+        gap:12px;
+    }
+
+    .cell{
+
+        font-size:46px;
+    }
+
+    button{
+
+        width:100%;
+    }
+
+}
